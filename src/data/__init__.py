@@ -1,0 +1,1 @@
+"""Synthetic multimodal benchmark distributions."""
