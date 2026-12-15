@@ -1,0 +1,25 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model checkpoints & generated sample dumps
+checkpoints/*.pt
+checkpoints/*.pth
+outputs/*.npz
+outputs/*.png
+outputs/*.json
+logs/
+wandb/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
