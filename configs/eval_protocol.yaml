@@ -1,0 +1,16 @@
+# Evaluation protocol settings for GAN vs. Diffusion comparison
+
+eval:
+  num_samples: 10000
+  knn_k: 5                 # k-NN manifold radius for improved Precision & Recall
+  mode_sigma_thresh: 3.0   # Mahalanobis / Euclidean threshold (in units of mode std) for mode hit
+  mmd_sigmas: [0.1, 0.25, 0.5, 1.0, 2.0]
+
+ddim_sweep:
+  nfe_steps: [2, 4, 8, 16, 32, 50, 100]
+  eta_values: [0.0, 0.5, 1.0]
+
+latency_benchmark:
+  warmup_iters: 20
+  timed_iters: 100
+  batch_sizes: [1, 32, 256, 1024]

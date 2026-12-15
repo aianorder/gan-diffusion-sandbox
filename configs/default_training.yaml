@@ -1,0 +1,33 @@
+# Default training configurations for GAN and Diffusion experiments
+
+seed: 42
+device: "cuda"
+
+dataset:
+  name: "25grid"           # Choices: 8gaussians, 25grid, swissroll, checkerboard
+  train_size: 20000
+  batch_size: 256
+
+gan:
+  objective: "wgan_gp"     # Choices: ns_gan, hinge_sn, wgan_gp
+  latent_dim: 32
+  hidden_dim: 256
+  num_blocks: 3
+  n_critic: 5              # Critic updates per generator step
+  gp_lambda: 10.0          # Gradient penalty coefficient (wgan_gp)
+  lr_g: 1.0e-4
+  lr_d: 2.0e-4             # Two Time-Scale Update Rule (TTUR)
+  betas: [0.5, 0.9]
+  ema_decay: 0.999
+  train_steps: 5000
+
+diffusion:
+  num_timesteps: 100
+  schedule: "cosine"       # Choices: linear, cosine
+  hidden_dim: 256
+  num_blocks: 3
+  time_embed_dim: 128
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  ema_decay: 0.999
+  train_steps: 5000
